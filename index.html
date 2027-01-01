@@ -1,0 +1,738 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>角度ラボ</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#192e49;font:15px "Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;font-weight:600}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #dce4ec;border-radius:11px;padding:11px;cursor:pointer;max-width:100%}button:hover{border-color:#16b39c;color:#098672}button:active{transform:translateY(2px)}svg{vertical-align:middle}aside{position:fixed;width:232px;height:100%;background:#152942;color:white;padding:30px 15px;overflow:auto}header,.row,nav button,.between,.tabs{display:flex;align-items:center;gap:10px}header{font-size:24px;padding:0 12px;margin-bottom:46px;letter-spacing:1px}small{font-size:13px;color:#698099}aside small{color:#91a7bf;margin:18px;letter-spacing:2px}nav{margin-top:14px}nav button{width:100%;background:none;border:none;color:#c7d6e6;padding:16px 13px;margin:5px 0;text-align:left;gap:13px}nav button.active{background:#24475b;color:#65efd1;box-shadow:inset 4px 0 #48dfbb}nav button:hover{color:white}main{margin-left:232px;padding:14px 18px;max-width:none}.between{justify-content:space-between;flex-wrap:wrap}.row{flex-wrap:wrap}h1{margin:0;font-size:27px}h2{font-size:clamp(22px,2.2vw,34px);line-height:1.6;margin:26px 0}section{margin:26px 0 20px}.score,.card{border-radius:21px;background:white;box-shadow:0 5px 20px #19355306;border:1px solid #e1e8f0}.score{padding:10px 17px;font-size:14px}.score b{font: bold 20px Arial}.gold{color:#ffb528;font-size:21px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px}.card{padding:26px;min-width:0}.question{display:flex;flex-direction:column}.tag,.on{color:#007e70;background:#ddf8f0;border-color:#83daca}.tag{padding:7px 13px;border-radius:20px;font-size:14px}.tabs{background:#eef3f8;border-radius:10px;padding:4px;gap:2px}.tabs button{font-size:13px;padding:8px;border:0;background:none;color:#637991}.tabs .on{background:white;color:#008974;box-shadow:0 1px 5px #1232}.visual{margin:14px 0;border:1px solid #dde9ec;background:radial-gradient(#dce8ed .9px,transparent 1px) 0 0/15px 15px,#f8fbfd;border-radius:16px;flex:1;min-height:235px;display:grid;align-content:center;text-align:center;padding:14px;overflow:auto}.visual svg{width:100%;max-height:260px}#ans{height:76px;background:#f7fbfc;border:2px solid #41c3ae;margin:14px 0;border-radius:14px;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:12px;font:bold 36px Arial;overflow:auto}#ans:empty:after{content:'';height:34px;border-left:2px solid #17aa91}.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.keys button{font:bold 24px Arial;height:56px;box-shadow:0 3px #e5ebf2}.primary{background:#009c83;color:white;border:none;box-shadow:0 4px #007b69;padding:16px;width:100%;margin-top:19px;font-size:17px}.primary:hover{color:white;background:#078a76}.link{border:0;background:none;color:#647790;font-size:14px;padding:6px}.hint{color:#955906;background:#fff6de;border-color:#ffe4a3}.feedback{line-height:1.8;color:#ad501e;margin-top:10px}.good{color:#00856e}.center{justify-content:center}.num{font:bold 23px Arial}.places{display:flex;justify-content:center;align-items:center;margin:12px 0}.places button,.cell{border-radius:4px;padding:4px;width:45px;height:48px;font:bold 22px Arial}.places b{display:inline-block;animation:move .35s ease-out}@keyframes move{from{transform:translateX(var(--dx))}}.cell{width:34px;height:38px;padding:0;text-align:center}.sheet{white-space:nowrap;width:max-content;margin:auto}.sheet label{display:inline-block;width:93px;text-align:left;font-size:12px}.bad{background:#ffe1d7}.cell:focus,.sel{outline:2px solid #00a98b;background:#defff5}canvas{touch-action:none;border:1px dashed #799;width:150px;background:white}details{margin-top:14px}summary{cursor:pointer}p{line-height:1.8}select{font-size:14px}#extra{margin-top:12px;line-height:1.8}
+@media(max-width:1100px){aside{position:static;height:auto;width:auto;padding:10px}header{margin:0 6px;font-size:20px}aside small{display:none}nav{display:flex;overflow:auto;margin:4px 0 0}nav button{white-space:nowrap;padding:10px;margin:0}main{margin:auto;padding:12px}.grid{grid-template-columns:minmax(0,1fr) 270px}.card{padding:18px}}
+@media(max-width:760px){.grid{display:block}.card{margin-bottom:12px;padding:14px}main{padding:12px}h1{font-size:20px}section{margin:12px 0}.visual{min-height:150px}h2{margin:14px 0}.keys{grid-template-columns:repeat(4,1fr)}.keys button{height:44px}#ans{height:52px}.score{padding:6px 10px}.places button{width:9vw;font-size:18px}.places small{font-size:10px}}
+aside{width:205px;padding:22px 12px}header{margin-bottom:24px}main{margin-left:205px;padding:20px}.grid{gap:15px;grid-template-columns:minmax(0,1fr) 275px}.card{padding:18px}section{margin:15px 0}h2{font-size:23px;margin:12px 0}.visual{padding:6px;overflow:hidden}.visual svg{max-height:410px;touch-action:none;user-select:none;display:block}svg text{font:bold 18px sans-serif;text-anchor:middle;dominant-baseline:central;fill:#192e49}svg [onclick],svg [data-d]{cursor:pointer}.frac{display:inline-grid;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.2}.frac>*{padding:3px}.frac>:first-child{border-bottom:2px solid}.keys button{height:46px;padding:6px}.keys{gap:7px}#entry{margin:12px auto;font-size:24px;display:flex;align-items:center;justify-content:center}#entry button{min-width:64px;padding:6px;min-height:44px}.tools button,.tools select{font-size:14px;padding:10px}.tools{gap:5px}.primary{margin-top:10px}dialog{color:inherit;width:min(650px,95%);border:0;border-radius:18px;padding:22px}dialog::backdrop{background:#10253e77}label{display:inline-block;padding:10px}a{color:inherit;text-decoration:none}nav b{font: bold 14px Arial;color:#77cdca}aside a{display:block;margin:24px 14px;font-size:14px}.visual button{margin:4px}.visual p{margin:6px}input{min-width:0}#msg{line-height:1.65;margin:8px 0}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:7px;border-bottom:1px solid #dae2eb;text-align:left}rt{font-size:10px}.num{line-height:1.7}
+@media(max-width:1100px){aside{width:auto;padding:7px}aside a{position:absolute;right:14px;top:12px;margin:0}header{margin:0}main{margin:0;padding:10px}.card{padding:13px}.grid{grid-template-columns:minmax(0,1fr) 242px}h2{font-size:20px}}
+@media(max-width:760px){.visual{padding:0}.keys{grid-template-columns:repeat(4,1fr)}main{padding:7px}.row{gap:5px}h2{font-size:18px}.card{padding:10px}.visual svg{min-height:200px}section{margin:8px 0}}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;background:#f2f2f7;color:#1c1c1e;font-weight:500;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+aside{background:#e9edf3;color:#151922;border-right:1px solid #d5d9df}aside small,small,nav button,.link{color:#535e6d}header,h1,h2,.primary,.tag{font-weight:700}nav b,aside a,.link{color:#0064c5}nav button.active,.on,.tag{background:#d9eaff;color:#005cb9;box-shadow:none;border-color:transparent}nav button:hover{color:#005cb9}
+button,select,summary{min-height:44px;min-width:44px;touch-action:manipulation}summary{padding:12px 0;color:#0064c5}button:focus-visible,select:focus-visible{outline:3px solid #007aff}.card,.score,.keys button,.primary{box-shadow:none;border:none}.keys button{background:#eef1f6}.primary,.primary:hover{background:#0068d7;color:white}.visual{background:#f7f9fc;border:none}.card{border-radius:20px}#modes{background:#e4e5ea;padding:3px;border-radius:13px;gap:0;flex-wrap:nowrap;overflow:auto;max-width:100%}#modes button{background:none;border:0;white-space:nowrap}#modes .on{background:white;color:#19191c;box-shadow:0 1px 4px #0002;font-weight:600}button:hover{border-color:#007aff;color:#005dbb}button:active{opacity:.7;transform:none}label{min-height:44px}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}#panel{align-self:start}#view{min-height:270px}.good{color:#007353}#view svg{max-height:min(48vh,490px)}@media(max-width:760px){#view{min-height:190px}#modes button{font-size:13px;padding:7px}#panel{scroll-margin:8px}}
+.question:has(#view[style*="none"]){justify-content:center;min-height:340px}.question:has(#view[style*="none"]) h2{font-size:clamp(22px,3vw,40px);margin:auto;text-align:center}.question:has(#view[style*="none"]) #foot{margin-top:20px}#panel>button:not(.primary){margin:4px;font-size:19px}.visual p{font-size:15px}#panel select{max-width:100%;margin:5px 0}#view .frac{font-size:19px}#view svg text{pointer-events:none}#view svg [onclick] text{pointer-events:auto}nav button.active{font-weight:bold}button.on{outline:1px solid #8bb9fa}#entry button.on{outline:2px solid #007aff}#modes button.on{outline:0}
+@media(max-width:760px){.question:has(#view[style*="none"]){min-height:210px}.question:has(#view[style*="none"]) h2{margin:18px auto}.visual{min-height:160px}#panel{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
+header{white-space:nowrap;flex-shrink:0;padding:0 5px;font-size:22px}
+header svg,nav b{flex:none}nav button{gap:8px;padding:13px 8px;white-space:nowrap;font-size:14px}
+@media(max-width:1100px){
+ aside{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;padding:8px 12px 6px;border:0}
+ header{margin:0;font-size:20px;padding:0}
+ aside a{position:static;grid-area:1/2;display:flex;align-items:center;min-height:44px}
+ nav{grid-column:1/-1;min-width:0;display:flex;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px;margin:0}
+ nav button,#modes button{flex:0 0 auto;width:max-content;max-width:none}
+ nav button{padding:10px 12px}
+}
+@media(max-width:390px){header{font-size:17px;gap:5px}aside a{font-size:12px}}
+#board{display:block;background:none;border:0;width:100%;max-width:min(100%,78vh);margin:auto;height:auto;touch-action:none;user-select:none;cursor:pointer}
+#view:has(#board){align-content:start;grid-template-columns:minmax(0,1fr);padding:8px}
+:root{--gap:16px;--top:calc(env(safe-area-inset-top) + var(--gap));--bottom:calc(env(safe-area-inset-bottom) + var(--gap));--blue:#0866d5;--left:calc(var(--gap) + env(safe-area-inset-left));--right:calc(var(--gap) + env(safe-area-inset-right))}
+body{padding:0;overflow:hidden;color:#162d48;background:#f7f9fc;overscroll-behavior:none}
+[hidden]{display:none!important}
+.float{background:#fffffff2;backdrop-filter:blur(18px);border:1px solid #dbe3ed;border-radius:20px;box-shadow:0 5px 22px #233f6410,0 1px 3px #2545670c}
+button,select{font-weight:600}button{background:transparent;border:none;border-radius:13px}
+button:hover{background:#e9f2ff;color:#075ac2}
+#view{position:fixed;inset:0;display:block!important;text-align:center;touch-action:none}
+#board{position:absolute;inset:0;max-width:none;width:100%;height:100%;display:block;cursor:default;background:radial-gradient(#ccd8e678 .9px,transparent 1px) center/22px 22px,#f7f9fc}
+#view p,#view small{position:fixed;left:50%;bottom:calc(var(--bottom) + 74px);transform:translateX(-50%);width:max-content;max-width:78vw;margin:0;padding:4px 9px;background:#f7f9fce8;font-size:14px;border-radius:10px;color:#465f7e;pointer-events:none}
+#view small:has(+p){display:none}
+#bar,#bottom,#ask,#dock,#controls,#hintbox,#answer,#tray,#shade{position:fixed}
+#bar{top:var(--top);left:var(--left);right:var(--right);display:flex;align-items:center;gap:8px;pointer-events:none}
+#bar>*{pointer-events:auto}#bar button{white-space:nowrap}
+#menu{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;padding:9px 15px}
+#bar svg,#dock svg,#bottom svg{width:23px;height:23px;flex:none;vertical-align:middle}
+#bar .right{display:flex;gap:2px;padding:3px;margin-left:auto;align-items:center}
+#progress{padding:0 12px;color:#47617d;font-weight:650;font-variant-numeric:tabular-nums}
+#ask{top:var(--top);left:50%;transform:translateX(-50%);text-align:center;max-width:calc(100% - 490px);width:max-content;pointer-events:none}
+#ask h2{font-size:clamp(19px,2vw,26px);margin:4px 0;line-height:1.45;background:#f7f9fce8;border-radius:12px;padding:0 5px}
+#tag{color:#155da5;font-size:14px;font-weight:650}
+#dock{left:var(--left);top:50%;transform:translateY(-50%);padding:5px;display:flex;flex-direction:column;gap:3px;max-height:calc(100dvh - 205px);overflow:auto;touch-action:pan-y}
+#dock button{display:grid;gap:2px;place-items:center;font-size:11px;width:56px;min-height:53px;padding:5px;color:#344e69}
+#dock button.on,#bottom .primary,#panel .primary{background:#0765d4;color:white;outline:0}
+#dock .handle{height:19px;min-height:19px;cursor:grab;touch-action:none;display:grid;place-items:center}
+.handle:before{content:"";width:26px;height:5px;border-radius:8px;background:#bac8d6}
+.swatch{width:20px;height:20px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #bfd1e2}
+#controls{right:var(--right);top:calc(var(--top) + 66px);display:grid;gap:2px;padding:4px;font-size:13px}
+#controls:empty,#hintbox:empty,#panel:empty,#foot:empty{display:none}
+#controls button{padding:6px 10px}
+#bottom{bottom:var(--bottom);left:var(--left);right:var(--right);display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+#bottom>*{pointer-events:auto}#foot{padding:4px;display:flex;align-items:center}
+#foot button{font-size:14px}#foot button:first-child{color:#915904}
+#bottom .primary{width:auto;padding:14px 22px;margin:0;border-radius:18px;font-size:16px;box-shadow:0 4px 16px #0061c323}
+#hintbox{bottom:calc(var(--bottom) + 70px);left:var(--left);max-width:min(460px,calc(100vw - 335px));max-height:35dvh;overflow:auto;padding:15px;color:#684406;background:#fffbeb;font-size:15px;line-height:1.7;cursor:pointer}
+#answer{right:var(--right);bottom:calc(var(--bottom) + 64px);width:min(295px,92vw);max-height:calc(100dvh - 165px);overflow:auto;padding:12px}
+#answer .close{float:right;min-height:35px;min-width:35px;padding:4px;margin:0 0 3px 5px;background:#edf2f8}
+#panel{padding:4px}#panel h2{font-size:21px;margin:6px 0}#panel>button:not(.primary){border:1px solid #dee6ef;font-size:16px}
+#panel #entry{margin:7px 0}#panel details{margin:4px 0}#panel .keys{grid-template-columns:repeat(3,1fr)}
+#tray{inset:var(--top) auto var(--bottom) var(--left);width:min(390px,93vw);padding:15px;overflow:auto;z-index:6}
+#shade{inset:0;background:#122b4c38;z-index:5}
+#tray aside{display:block;background:none;position:static;padding:0;width:100%;height:auto;border:none}
+#tray aside a{position:static;color:#0060bc;padding:8px;margin:0}
+#tray nav{display:grid;grid-template-columns:1fr;gap:3px;margin:6px 0}
+#tray nav button{margin:0;width:100%;padding:9px;text-align:left;font-size:15px}
+#tray h1{font-size:18px;margin:15px 0 5px}#pattern{width:100%;margin-bottom:12px}
+#tray #modes{flex-wrap:wrap;background:#edf2f8}#tray #modes button{font-size:13px;padding:8px}
+#tray #brand{font-weight:bold;font-size:22px}
+@media(max-width:930px){
+ :root{--gap:10px}#ask{top:calc(var(--top) + 58px);max-width:95vw}#ask h2{font-size:19px;margin:1px}
+ #controls{top:calc(var(--top) + 118px);display:flex;max-width:calc(100vw - 105px);overflow:auto}#controls button{white-space:nowrap}
+ #dock{top:54%;max-height:calc(100dvh - 240px)}
+}
+@media(max-width:620px){
+ #bar .right{gap:0}#menu{font-size:14px;padding:8px;gap:4px}#progress{font-size:12px;padding:4px}
+ #bar .right button{padding:6px;min-width:38px}#bar svg{width:20px}
+ #dock{flex-direction:row;top:auto;bottom:calc(var(--bottom) + 62px);max-width:calc(100vw - 20px);gap:1px;max-height:none;touch-action:pan-x}
+ #dock button{width:47px;flex:none}#dock .handle{width:15px;height:50px;flex:none}.handle:before{width:4px;height:22px}
+ #controls{max-width:94vw;top:calc(var(--top) + 130px)}
+ #view p,#view small{bottom:calc(var(--bottom) + 135px);font-size:12px;max-width:96vw}
+ #bottom .primary{font-size:14px;padding:13px 11px}#foot button{font-size:13px;padding:6px}
+ #hintbox{max-width:94vw;bottom:calc(var(--bottom) + 134px)}
+ #ask h2{font-size:17px}#tag{font-size:12px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ :root{--gap:5px}#ask{top:5px;max-width:calc(100vw - 390px)}#tag{display:none}#ask h2{font-size:16px}
+ #dock{top:50%;flex-direction:column;bottom:auto;max-height:calc(100dvh - 112px)}
+ #dock button{width:45px;min-height:44px}#controls{top:62px;flex-direction:column;max-height:calc(100dvh - 130px)}
+ #view p,#view small{bottom:8px;max-width:calc(100vw - 460px);font-size:11px}
+ #answer{max-height:calc(100dvh - 80px)}
+}
+#dock{scrollbar-width:thin}#dock button,#dock .handle{flex-shrink:0}
+#dock .handle{position:sticky;top:0;background:#fff;border-radius:10px}
+#view p:empty{display:none}
+#dock button:focus-visible,#bar button:focus-visible{outline-offset:-3px}
+#board{border-radius:0}
+@media(max-width:620px){#dock .handle{left:0}#bar .right button{min-width:40px}#foot button{white-space:nowrap}}
+@media(max-width:360px){#bar .right{gap:0}#bar .right button{min-width:34px}#menu{font-size:12px}#foot button{font-size:12px;min-width:38px;padding:4px}#bottom .primary{font-size:13px}}
+#answer{width:clamp(226px,25vw,286px)}
+#panel label{font-size:13px;padding:6px 0}
+#answer .close{margin-left:2px}
+#answer #entry{clear:both}
+#controls{max-height:calc(100dvh - 160px);overflow:auto}
+@media(min-width:621px){
+ body:has(#answer:not([hidden])) #view p,body:has(#answer:not([hidden])) #view small{left:calc(50% - clamp(74px,9vw,117px));max-width:calc(100vw - 380px)}
+ body:has(#answer:not([hidden])) #controls{right:calc(var(--right) + clamp(226px,25vw,286px) + 10px)}
+}
+@media(min-width:621px) and (max-width:930px){
+ #answer{padding:8px}#panel .keys{gap:4px}
+ #panel .between{gap:3px}#panel label{font-size:12px}
+ body:has(#answer:not([hidden])) #controls{right:var(--right);top:calc(var(--top) + 119px)}
+ #answer{max-height:calc(100dvh - 270px)}
+}
+@media(max-width:620px) and (min-height:531px){
+ #answer{bottom:calc(var(--bottom) + 132px);width:calc(100vw - var(--left) - var(--right));padding:6px;max-height:min(245px,34dvh)}
+ #panel{display:flex;gap:5px;flex-wrap:wrap;align-items:center;padding:0}
+ #panel .between{flex:1;gap:3px}#panel .keys{width:100%;grid-template-columns:repeat(6,1fr);gap:3px}
+ #panel .keys button{height:44px;min-width:0;width:100%;font-size:19px}
+ #panel #entry{margin:0 5px 0 auto;font-size:18px}
+ #panel #entry button{min-width:44px;min-height:38px}
+ #panel>small{display:none}#panel .primary{margin:0;padding:9px}
+ #panel label{min-height:0;padding:0}
+ #panel #msg:empty{display:none}#panel #msg{margin:0}
+ #panel h2{margin:0;font-size:16px}#panel p{margin:0}
+ body:has(#answer:not([hidden])) #view p,body:has(#answer:not([hidden])) #view small{bottom:var(--status-edge,calc(var(--bottom) + 326px));max-height:34px}
+ #hintbox{bottom:var(--status-edge,calc(var(--bottom) + 326px))}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #answer{width:212px;padding:4px;max-height:calc(100dvh - 114px);bottom:60px}
+ #panel .keys{grid-template-columns:repeat(4,1fr);gap:3px}
+ #panel .keys button{min-width:0;min-height:36px;height:36px;padding:2px;font-size:18px}
+ #panel #entry{margin:0}#panel .primary{min-height:37px;margin:3px 0 0;padding:7px}
+ #panel label{min-height:0;padding:0;font-size:11px}#panel>small{display:none}
+ #panel .between{gap:0}#panel #msg:empty{display:none}
+ body:has(#answer:not([hidden])) #controls{right:230px;top:58px}
+}
+</style><body>
+<div id=view></div>
+<div id=bar><button id=menu class=float onclick="tray(true)"></button><div class="right float"><span id=progress></span><button id=config aria-label="出題設定" onclick="settings()"></button><button id=stats aria-label="学習記録" onclick="report()"></button><button id=expand aria-label="全画面" onclick="expandScreen()"></button></div></div>
+<div id=ask><span id=tag></span><h2></h2></div>
+<div id=controls class=float></div><div id=dock class=float></div>
+<div id=bottom><div class=float id=foot></div><button class=primary id=answerButton onclick="answerAction()"></button></div>
+<div id=hintbox role=status class=float onclick="this.innerHTML=''"></div>
+<div id=answer class=float hidden><button class=close aria-label="解答欄を閉じる" onclick="openPad(false)">✕</button><div id=panel></div></div>
+<div id=shade hidden onclick="tray(false)"></div>
+<div id=tray hidden class=float><div class=between><span id=brand></span><button onclick="tray(false)">閉じる</button></div>
+<div class=between><span id=score></span><button onclick="settings()">出題設定</button><button onclick="report()">記録</button></div>
+<div id=modes class=row></div><h1></h1><select id=pattern onchange="setPattern(+this.value)"></select>
+<aside><nav></nav><a href="../index.html">← アプリ一覧へ</a></aside></div>
+<dialog></dialog><script>
+
+const A=1
+
+const units=['角度ミッション','角度の基本','分度器','角度の計算','三角形','四角形・多角形','交わる直線','平行線','図形の組み合わせ'],patterns=[
+['直角・一直線','対頂角','三角形','二等辺三角形','平行線と対頂角','平行線と三角形','2つの三角形','平行線と交差線','補助線','総合問題'].map((t,i)=>'Lv.'+(i+1)+'　'+t),
+...['直角の残り 角の種類 分度器で作図 一直線の残り 1回転の残り','角を測る 傾いた辺 短い辺 角をかく','直角 一直線 1回転 合計 3つに分ける 180°以上 二等分線','内角の和 残りの角 直角三角形 底角 頂角 正三角形 外角 組み合わせ','対角線 残りの角 正方形 長方形 平行四辺形の対角 となり合う角 ひし形 台形 正方形の対角線 五角形 六角形 正多角形の内角 正多角形の外角 多角形の内角の和 四角形を分ける対角線','対頂角 となり合う角 残り3つ 3本の直線 対頂角を選ぶ','同位角・F 錯角・Z 同じ側の内角 対頂角と平行線 2本の交差線 傾いた平行線 平行でない場合','正方形と三角形 隣り合う三角形 正三角形と四角形 長方形と対角線 円と二等辺三角形 正多角形と直線 平行線と三角形 正方形と正多角形'].map(t=>t.split(' '))]
+function level(i,j){return i===0?(j<2?4:5):i<4?4:5}
+const rules=['直角は90°','一直線は180°','1回転は360°','三角形の内角の和は180°','四角形の内角の和は360°','二等辺三角形の底角は等しい','正三角形の角は60°','対頂角は等しい','平行線の同位角は等しい','平行線の錯角は等しい','平行四辺形の向かい合う角は等しい','三角形の外角は他の2つの内角の和','同じ側の内角の和は180°','平行な線を引いて錯角を使う']
+const O=[260,180],colors=['#6ce0c1','#ffca71','#9fbaff','#edabcc'],angle=(o,p)=>(360+Math.atan2(o[1]-p[1],p[0]-o[0])/rad)%360,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+const cmd=(...a)=>JSON.stringify(a)+'\n',line=(a,b,c='#314764',w=3)=>cmd('line',a,b,c,w),txt=(p,t)=>cmd('text',p,t),wedge=(o,a,b,r,c)=>cmd('sector',o,a,b,r,c),dot=(p,id,r=12)=>cmd('dot',p,id,r),poly=(ps,c='#e7f0ff')=>cmd('poly',ps,c)
+let scene
+function board(data,h=350){
+ scene=data.trim().split('\n').filter(Boolean).map(s=>JSON.parse(s))
+ return '<canvas id="board" data-h="'+h+'" aria-label="問題の図"></canvas>'
+}
+function drawBoard(){
+ const el=$('#board');if(!el)return
+ const c=el.getContext('2d'),hits=[]
+ if(!c?.scale)return
+ layout(el)
+ let {x:dx,y:dy,scale:zoom,ratio}=viewBox
+ c.scale(ratio,ratio);c.translate(dx,dy);c.scale(zoom,zoom);c.lineCap=c.lineJoin='round';c.textBaseline='middle';c.textAlign='center'
+ function trace(ps){c.beginPath();ps.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y))}
+ function ink(color,w=3){c.strokeStyle=color;c.lineWidth=w;c.stroke()}
+ function fill(color){c.fillStyle=color;c.fill()}
+ function label([x,y],t,size=18,color='#192e49'){c.font='bold '+size+'px -apple-system, sans-serif';c.fillStyle=color;c.fillText(t,x,y)}
+ function hit(id,contains){let m=c.getTransform().inverse();hits.push({id,test:([x,y])=>contains([(m.a*(x*zoom+dx)+m.c*(y*zoom+dy))*ratio+m.e,(m.b*(x*zoom+dx)+m.d*(y*zoom+dy))*ratio+m.f])})}
+ for(let [kind,p,b,d,e,f] of scene.concat(notes.map((n,i)=>[...n.slice(0,4),i,true]))){
+ switch(kind){
+ case 'line':trace([p,b]);ink(d,e);break
+ case 'poly':trace(p);c.closePath();fill(b);ink('#314764');break
+ case 'text':label(p,b);break
+ case 'sector':c.beginPath();c.moveTo(...p);c.arc(...p,e,-b*rad,-d*rad,true);c.closePath();fill(f);ink('white',1);break
+ case 'dot':c.beginPath();c.arc(...p,d,0,2*Math.PI);fill('#006cdf');ink('white');hit(b,a=>dist(a,p)<23);break
+ case 'chip':{
+ let [x,y]=p;c.beginPath();c.roundRect(x-23,y-18,46,36,12);fill(d);ink(e,2);label(p,b)
+ hit('select:'+f,([a,h])=>Math.abs(a-x)<=24&&Math.abs(h-y)<=20);break}
+ case 'mark':{
+ c.save();c.globalAlpha=.72;trace(p);ink(b,d);c.restore()
+ if(f&&(q.tool||modeTool===7))hit((q.tool?'erase:':'note:')+e,t=>p.some((a,i)=>{let z=p[i+1]||a,w=z[0]-a[0],h=z[1]-a[1],v=Math.max(0,Math.min(1,((t[0]-a[0])*w+(t[1]-a[1])*h)/(w*w+h*h||1)));return dist(t,[a[0]+v*w,a[1]+v*h])<d/2+9}));break}
+ case 'draw':hit('draw',()=>true);break
+ case 'pivot':c.beginPath();c.arc(...p,5,0,Math.PI*2);fill('#e3464c');break
+ case 'construct':hit('construct',a=>{let t=(angle(p,a)-b+360)%360;return dist(a,p)>105&&dist(a,p)<199&&t>=7&&t<=180});break
+ case 'protractor':{
+ c.save();c.translate(...p);c.rotate(-b*rad)
+ c.beginPath();c.arc(0,0,179,Math.PI,2*Math.PI);c.closePath();fill('#c6e8ff75');ink('#3974a9',2)
+ for(let i=0;i<=180;i++){
+ trace([pt([0,0],i,179),pt([0,0],i,i%10===0?159:i%5?173:168)]);ink('#33526e',i%10?.8:1.7)
+ if(i%10===0)for(let j of [0,1]){c.save();c.translate(...pt([0,0],i,j?124:148));c.rotate((90-i)*rad);label([0,0],j?180-i:i,12,j?'#007661':'#253e61');c.restore()}
+ }
+ trace([[-179,0],[179,0]]);ink('#194f79',1.5);trace([[0,-12],[0,12]]);ink('#314764',2);c.beginPath();c.arc(0,0,16,0,Math.PI*2);ink('#006aff',2)
+ hit('move',([x,y])=>Math.hypot(x,y)<=183&&y<15)
+ c.beginPath();c.arc(171,0,13,0,Math.PI*2);fill('#006cdf');ink('white')
+ hit('rotate',a=>dist(a,[171,0])<22);c.restore();break}
+ }
+ }
+ el.targets=hits.reverse()
+}
+function pointer(fn){
+ const el=$('#board');if(!el)return
+ const loc=locationOnBoard
+ el.onpointerdown=e=>{
+ let s=loc(e),id=el.targets?.find(t=>t.test(s))?.id,token=session
+ if(done)return
+ if(annotation(e,s)){e.preventDefault();return}
+ if(!id)returne.preventDefault()
+ if(id==='construct')fn(id,s,s)
+ if(id.includes(':')){let [action,i]=id.split(':');q[action](+i);if(action==='select'&&!modeTool&&!done&&scene.some(a=>a[0]==='chip'&&a[5]===+i&&!String(a[2]).includes('°')))openPad(true);return}
+ const move=f=>{if(f.pointerId===e.pointerId&&token===session&&!done)fn(id,loc(f),s)}
+ const stop=f=>{if(f.pointerId!==e.pointerId)return;document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',stop);document.removeEventListener('pointercancel',stop)}
+ document.addEventListener('pointermove',move);document.addEventListener('pointerup',stop);document.addEventListener('pointercancel',stop)
+ }
+}
+const cot=a=>1/Math.tan(a*rad)
+function baseTriangle(a,b,width=358,maxHeight=234,cx=260,cy=172){
+ const h=Math.min(maxHeight,width/(cot(a)+cot(b))),half=h*(cot(a)+cot(b))/2
+ const P=[cx-half,cy+h/2],Q=[cx+half,cy+h/2]
+ return [P,Q,[P[0]+h*cot(a),cy-h/2]]
+}
+function inside(ps,i,d=52){
+ let p=ps[i],a=angle(p,ps[(i+1)%ps.length]),b=angle(p,ps[(i+ps.length-1)%ps.length])
+ return pt(p,a+((b-a+540)%360-180)/2,d)
+}
+function mission(L,all=false){
+ let points=[],links=[],base='',goal,selected,used=[],historyQ=[],proof=false,marks=[],tool=0,color=0,aux=false,T,P,Q,C,playing=null,verts=[],edges=[]
+ let a=diff===0?pick([45,50,55]):R(38,67),b=diff===0?pick([60,65]):R(55,73),g=diff===0?30:R(26,38),names='アイウエオカキクケコサシ'
+ function edge(s,t){base+=line(s,t);edges.push([s,t]);verts.push(s,t)}
+ function add(o,s,e,val,known=false,r=55){points.push({o,s,e,val,known,r})}
+ function rel(i,rule,ids,calc){links.push({i,rule,ids,calc})}
+ function sum(ids,total=180,rule=1){for(let i of ids){let rest=ids.filter(j=>j!==i);rel(i,rule,rest,total+rest.map(j=>'-'+points[j].val).join(''))}}
+ function eq(i,j,r){rel(i,r,[j],''+points[j].val);rel(j,r,[i],''+points[i].val)}
+ if(L<=2){
+ let t=L===1&&R(0,1)?90:180
+ if(t===180)edge(pt(O,0,183),pt(O,t,155));if(t===90){base=line([260,161],[279,161])+line([279,161],[279,180]);edge(O,pt(O,0,168));edge(O,pt(O,90,155))}
+ edge(O,pt(O,a,166));add(O,0,a,a,true,83);add(O,a,t,t-a,false,83);sum([0,1],t,t===90?0:1);goal=1
+ if(L===2){edge(O,pt(O,180+a,170));add(O,180,180+a,a,false,83);add(O,180+a,360,180-a,false,83);eq(0,2,7);eq(1,3,7);sum([2,3]);sum([0,3]);goal=3}
+ }else if(L===5){
+ let gap=R(146,169),dx=gap*cot(a)
+ P=[260+dx/2,180-gap/2];Q=[260-dx/2,180+gap/2]
+ for(let o of [P,Q]){edge([24,o[1]],[496,o[1]]);base+=txt([66,o[1]],'≫')}
+ edge(pt(P,a,90),pt(Q,180+a,90));add(P,0,a,a,true,71);add(P,180,180+a,a,false,63);add(Q,0,a,a,false,63);add(Q,180,180+a,a,false,71);add(Q,a,180,180-a);eq(0,1,7);eq(0,2,8);eq(1,2,9);eq(2,3,7);eq(1,3,8);sum([2,4]);goal=4
+ }else{
+ if(L===4)b=a
+ let multi=L>=7,parallel=L>=6,h=a,j=180-b,y=b,w=g
+ const width=multi?R(395,435):R(315,367)
+ const height=Math.min(multi?167:parallel?197:230,width/(cot(a)+cot(multi?g:b)))
+ const bottom=multi?248:180+height/2,top=bottom-height
+ const start=260-height*(cot(a)+cot(multi?g:b))/2
+ P=[start,bottom];T=[start+height*cot(a),top];Q=[T[0]+height*cot(b),bottom];C=[T[0]+height*cot(g),bottom]
+ edge([12,bottom],[508,bottom]);edge(P,T);edge(T,Q)
+ if(parallel&&L!==9){edge([18,top],[502,top]);base+=txt([453,top],'≫')+txt([487,bottom],'≫')}
+ if(multi)edge(T,C)
+ add(P,0,h,a,L===3||L===4,53)
+ add(Q,j,180,b,L===3||L===6,57)
+ add(T,180+h,360-y,180-a-b,false,54)
+ add(Q,0,j,180-b,false,multi?29:61)
+ sum([0,1,2],180,3);sum([1,3]);rel(3,11,[0,2],a+'+'+(180-a-b));goal=L===3?2:3
+ if(L===4){eq(0,1,5);for(let p of [P,Q]){let mid=[(p[0]+T[0])/2,(p[1]+T[1])/2],normal=angle(p,T)+90;base+=line(pt(mid,normal,8),pt(mid,normal,-8))};rel(2,3,[0],'180-'+a+'-'+a)}
+ if(parallel){add(T,180,180+h,a,L!==9,64);eq(0,4,L===9?13:9);goal=2}
+ if(multi){
+ add(C,180-w,180,g,L===7||L===9,73)
+ add(T,360-y,360-w,b-g,false,113)
+ add(T,360-w,360,g,L===8||L===10,88)
+ sum([3,5,6],180,3);sum([4,2,6,7]);eq(5,7,L===9?13:9);rel(1,11,[5,6],g+'+'+(b-g))
+ edge(Q,pt(Q,360-y,107));add(Q,180,360-y,180-b,L===7||L===8,55);add(Q,360-y,360,b,L===9||L===10,62);eq(1,9,7);eq(3,8,7);sum([8,9]);goal=L===7?6:2
+ if(L===9){points[0].known=true;points[9].known=false;points[8].known=true}
+ if(L===10){points[9].known=false;points[8].known=true;goal=6}
+ }
+ }
+ if(L>=7){
+ // The right base angle is inferred from the exterior intersection.
+ points[8].known=false;points[9].known=false;points[5].known=false;points[7].known=true
+ points[4].known=true;points[0].known=false
+ points[1].known=false
+ let Z=Q,ext=360-g
+ if(L===7){points[8].known=true;goal=2}
+ if(L>=8){
+ // Continue the transversal across the upper parallel.
+ if(L!==9)edge(T,pt(T,180-b,Math.min(90,(T[1]-6)/Math.sin(b*rad))))
+ add(T,0,angle(T,Z)-180,180-b,true,54)
+ eq(10,3,8)
+ goal=6
+ }
+ if(L===9){
+ points[4].known=false;points[0].known=true;points[5].known=true;points[7].known=false
+ points[10].known=false;points[8].known=true
+ links=links.filter(r=>r.i!==10&&!r.ids.includes(10)&&!(r.i===2&&r.rule===3))
+ goal=2
+ }
+ if(L===10){
+ points[7].known=false
+ edge(T,pt(T,180-g,Math.min(139,(T[1]-6)/Math.sin(g*rad),(T[0]-8)/Math.cos(g*rad))))
+ add(T,180+ext,180+ext+g,g,true,113)
+ // Use the angle above the parallel, opposite the right sector.
+ points[11].s=ext-180;points[11].e=180;eq(11,7,7)
+ goal=2
+ 
+ }
+ }
+ if(L===2&&!all&&diff===2&&R(0,1)){points[0].known=false;points[2].known=true;goal=1}
+ if(L===3&&diff===2&&R(0,1)){points[0].known=false;points[2].known=true;goal=0}
+ if(L===5&&diff===2&&R(0,1)){points[0].known=false;points[4].known=true;goal=0}
+ if(L>=7){sum([1,8]);sum([3,9])}
+ let counter=0;points.forEach((p,i)=>{p.name=p.known?p.val+'°':names[counter++];p.pos=pt(p.o,(p.s+p.e)/2,p.r)})
+ if(L===9){points[10].hide=true;points[4].aux=points[7].aux=true}
+ if(L>=7){
+ let width=dist(C,Q)
+ points[3].pos=pt(Q,(180-b)/2,Math.min(46,width*.38))
+ points[5].pos=pt(C,180-g/2,Math.min(72,width*.52))
+ points[6].pos=pt(T,360-(b+g)/2,Math.min(108,dist(T,Q)*.60))
+ points[7].pos=pt(T,360-g/2,111)
+ }
+ // Verify every directed relation, then find which angles follow from the givens.
+ for(const r of links){
+ let value=r.calc.split(/(?=[+-])/).reduce((v,n)=>v+Number(n),0)
+ if(value!==points[r.i].val)throw Error('角の関係が一致しません')
+ }
+ let reachable=new Set(points.flatMap((p,i)=>p.known?[i]:[]))
+ for(let i=0;i<points.length;i++)for(const r of links)if(r.ids.every(j=>reachable.has(j)))reachable.add(r.i)
+ if(!reachable.has(goal))throw Error('条件が足りません')
+ selected=goal
+ let known=i=>points[i].known||(playing??historyQ).includes(i)
+ function route(i){let seen=new Set(points.map((p,j)=>known(j)?j:-1)),steps=[]
+ while(!seen.has(i)){let r=links.find(r=>!seen.has(r.i)&&r.ids.every(j=>seen.has(j)));if(!r)break;steps.push(r);seen.add(r.i)}
+ let need=new Set([i]);return steps.reverse().filter(r=>{if(!need.has(r.i))return false;r.ids.forEach(j=>need.add(j));return true}).reverse()}
+ let x={title:all?'残りの3つの角を求めよう。':(L===9?'補助線を引いて、':'')+'「'+points[goal].name+'」を求めよう。',h:[],success:'ゴール！　求めた順にふり返ろう。'}
+ function update(){let path=route(selected),r=path[0];if(!r)return;x.h=['まず '+points[r.i].name+' を求めよう。 '+r.ids.map(i=>points[i].name).join(' と ')+' に注目。',rules[r.rule],points[r.i].name+' ＝ '+r.calc];x.ex=route(goal).map(r=>points[r.i].name+' ＝ '+r.calc+' ＝ '+points[r.i].val+'°（'+rules[r.rule]+'）').join('<br>')}
+ update()
+ if(L===9)x.h[0]='上の頂点を通り、下の辺に平行な線を引こう。'
+ x.tools=()=>L===9?B('補助線','q.aux()',aux):''
+ x.tool=i=>{tool=i;draw()};x.color=()=>{color=hue};x.undo=()=>{marks.pop();draw()}
+ x.aux=()=>{aux=!aux;html('#controls',x.tools());draw()}
+ x.view=()=>{
+ let placed=[]
+ function reserve(pos){
+ let [x,y]=pos
+ for(let r=0;r<=120;r+=6)for(let a=0;a<360;a+=45){
+ let [px,py]=pt([x,y],a,r)
+ if(px>=25&&px<=495&&py>=20&&py<=340&&!placed.some(([a,b])=>Math.abs(a-px)<49&&Math.abs(b-py)<39)){placed.push([px,py]);return [px,py]}
+ }
+ return [x,y]
+ }
+ let data=join(points.map((p,i)=>p.hide||p.aux&&!aux?'':wedge(p.o,p.s,p.e,Math.min(42,p.r-3),used.includes(i)?'#ffb657':i===selected?'#89bcff':known(i)?'#93e5cd':'#e2e8f2')))+base+(aux?line([16,T[1]],[502,T[1]],'#007aff'):'')
+ points.forEach((p,i)=>{
+ if(p.hide||p.aux&&!aux)return
+ p.label=reserve(p.pos)
+ data+=cmd('chip',p.label,known(i)?p.val+'°':p.name,used.includes(i)?'#ffdb93':known(i)?'#c1f2e1':i===selected?'#c1ddff':'white',i===goal?'#e48414':i===selected?'#007aff':'#b4c4d6',i)
+ })
+ marks.forEach((p,i)=>data+=cmd('mark',p.pts,p.c,p.w,i,tool===7))
+ if(tool&&tool!==6&&tool!==7)data+=cmd('draw')
+ return board(data,360)+'<small>角度ミッション</small><p>'+ (tool>=3&&tool<=5?'もとにする辺からドラッグしよう。':(playing??historyQ).map(i=>points[i].name+' '+points[i].val+'°').join(' → ')||'わかる角をタップしよう。')+'</p>'
+ }
+ x.erase=i=>{if(tool===7){marks.splice(i,1);draw()}}
+ x.bind=()=>{let mark
+ pointer((id,p,s)=>{
+ let snap=p=>verts.find(t=>dist(p,t)<18)||p
+ if(!mark){mark={pts:[snap(s)],c:inks[color],w:4};marks.push(mark)}
+ if(tool===1)mark.pts.push(p)
+ else if(tool===2)mark.pts[1]=snap(p)
+ else{
+ let nearest=edges.slice().sort((a,b)=>distance(a)-distance(b))[0]
+ function distance([a,b]){return Math.abs((s[0]-a[0])*(b[1]-a[1])-(s[1]-a[1])*(b[0]-a[0]))/dist(a,b)}
+ let t=angle(...nearest)+(tool===4?90:0),o=tool===5?nearest[0]:snap(p);mark.pts=[pt(o,t,700),pt(o,t,-700)]}
+ if(L===9&&mark.pts.length===2){
+ let [a,b]=mark.pts,o=T
+ if(dist(a,b)>50&&(Math.abs(a[1]-b[1])+Math.abs(a[1]-o[1]))<10)aux=true
+ }
+ draw()})}
+ x.select=i=>{if(done)return;if(tool===6){let p=points[i].label;marks.push({pts:[p,[p[0]+1,p[1]]],c:inks[color],w:32});draw();return}
+ if(known(i)){used=used.includes(i)?used.filter(j=>j!==i):used.concat(i);draw();return}
+ selected=i;used=[];reset();update();draw();panel();html('#hintbox',m===1?x.h[0]:'')}
+ x.extra=()=>'<div class=between><b>'+points[selected].name+' の角度</b><label><input type=checkbox '+(proof?'checked':'')+' onchange="q.prove()">根拠も答える</label></div>'+(proof?'<small>使う角の数字をタップ</small><select id=rule>'+opts(['性質を選ぶ',...rules],0)+'</select><input id=calc placeholder="式　例 180−65" style="width:100%;margin:6px 0">':'')
+ x.prove=()=>{proof=!proof;panel()}
+ x.check=()=>{
+ if(!vals[0])return '未回答'
+ if(L===9&&selected===goal&&!aux)return '頂点を通る平行な補助線を引こう。'
+ let ok=+vals[0]===points[selected].val
+ if(proof){let options=links.filter(r=>r.i===selected&&r.ids.length===used.length&&r.ids.every(i=>used.includes(i))),c=$('#calc').value.replace(/[−ー－]/g,'-').replace(/＋/g,'+').replace(/\s/g,''),norm=t=>t.split(/(?=[+-])/).map(Number).sort((a,b)=>a-b).join(',')
+ let r=options.filter(r=>r.rule===+$('#rule').value-1),valid=r.some(r=>/^\d+([+-]\d+)*$/.test(c)&&norm(r.calc)===norm(c))
+ if(!valid||!ok)return '使う角 '+(options.length?'○':'×')+'　性質 '+(r.length?'○':'×')+'　式 '+(valid?'○':'×')+'　答え '+(ok?'○':'×')}
+ if(!ok)return '角度をもう一度見直そう。'
+ historyQ.push(selected);used=[]
+ if(all){let next=points.findIndex((p,i)=>!known(i));if(next<0)return true;goal=next}else if(selected===goal)return true
+ selected=goal;reset();update();draw();panel();openPad(true);html('#hintbox',m===1?x.h[0]:'正解！ 次の角を選ぼう。');return 'step'}
+ x.end=()=>B('自分の順で再生','q.play()')+B('最短の手順例','q.alt()')
+ x.play=()=>{if(playing)return;openPad(false);playing=[];let token=session;draw();let id=setInterval(()=>{if(token!==session||playing.length===historyQ.length){clearInterval(id);playing=null;return}playing.push(historyQ[playing.length]);draw()},850)}
+ x.alt=()=>{if(playing)return;playing=[];let best=null;let queue=[[]],seen=new Set
+ while(queue.length){let a=queue.shift(),key=a.map(r=>r.i).sort().join();if(seen.has(key))continue;seen.add(key);if(a.some(r=>r.i===goal)){best=a;break}for(let r of links){let has=i=>points[i].known||a.some(t=>t.i===i);if(!has(r.i)&&r.ids.every(has))queue.push(a.concat(r))}}
+ playing=null;html('#hintbox',(best||[]).map(r=>points[r.i].name+' ＝ '+r.calc+' ＝ '+points[r.i].val+'°　'+rules[r.rule]).join('<br>'))}
+ return x
+}
+function make(){
+ if(u===8||u===5&&k>=11)return combined()
+ if(!u)return mission(k+1)
+ if(u===4&&k===7)return mission(7)
+ if(u===6&&k===2){return mission(2,true)}
+ let a=R(4,13)*10,b=R(2,5)*10,t=0,x={},s='',h='一直線は180°だよ。',calc='',title='？ の角度は何度？',ans,select
+ const ray=(o,t,r=155)=>line(o,pt(o,t,r)),sector=(o,i,j,l,r=88,c=0)=>wedge(o,i,j,48,colors[c])+txt(pt(o,(i+j)/2,r),l)
+ if(u===1&&k!==2){
+ let total=[90,0,0,180,360][k],part=k===4?R(3,16)*10:k===0?R(2,7)*10:R(3,15)*10
+ if(k===1){
+ let v=pick([R(2,8)*10,90,R(10,16)*10])
+ x.title=v+'° はどの種類の角？';x.choices=['鋭角','直角','鈍角'];x.a=1+Math.sign(v-90)
+ x.view=()=>board(ray(O,0)+ray(O,v)+sector(O,0,v,v+'°'))
+ x.h=['90°と比べよう。','直角は90°。','鋭角は90°より小さく、鈍角は90°より大きく180°未満だよ。'];x.ex=x.h[2]+'　答えは '+x.choices[x.a];return x
+ }
+ x.title=['直角の残りは何度？','','','一直線の残りは何度？','1回転の残りは何度？'][k]
+ x.a=total-part;x.view=()=>board(sector(O,0,part,part+'°')+sector(O,part,total,'？',97,1)+ray(O,0)+ray(O,part)+ray(O,total))
+ x.h=['全体の角度に注目。','全体は '+total+'° だよ。',total+' − '+part];x.ex=x.h[2]+' ＝ '+x.a+'°';return x
+ }
+ if(u===2||u===1&&k===2){
+ let create=u===1||k===3,target=R(3,15)*10,base=u===2&&k===1?R(1,4)*10:0,size=create?null:target,center=[208,245],rot=0,extend=false,visible=true
+ const o=[260,202],aligned=()=>dist(o,center)<1&&rot===base
+ x.visible=()=>visible;x.ruler=()=>{visible=!visible}
+ x.view=()=>{
+ let len=u===2&&k===2&&!extend?75:165,P=pt(o,base,len),Q=pt(o,base+(size||0),len)
+ let data=(size!==null?wedge(o,base,base+size,50,colors[0])+line(o,Q):'')+line(o,P)+cmd('pivot',o)
+ if(visible)data+=cmd('protractor',center,rot)
+ if(create&&aligned()&&visible)data+=cmd('construct',o,base)
+ let msg=done?'':!visible?'タップして分度器を表示しよう。':dist(o,center)>1?'分度器の中心を赤い点に合わせよう。':!aligned()?'青いつまみを回して0°を辺に合わせよう。':create?'目盛りをタップして辺を引こう。':'右の辺の0°から目盛りを読もう。'
+ return board(data,394)+'<p>'+msg+'</p>'
+ }
+ x.bind=()=>{let origin=[...center];pointer((id,p,start)=>{
+ if(id==='move'){center=origin.map((t,i)=>Math.min(i?370:450,Math.max(70,t+p[i]-start[i])));if(dist(o,center)<14)center=[...o]}
+ if(id==='rotate'){rot=Math.round(angle(center,p))%360;if(Math.abs(rot-base)<=3||Math.abs(rot-base)>=357)rot=base}
+ if(id==='construct'&&visible&&aligned()&&create){let deg=(angle(o,p)-base+360)%360;if(deg<=180)size=Math.round(deg/5)*5}
+ draw()})}
+ x.tools=()=>((u===2&&k===2)?B(extend?'元の長さ':'辺を延長','q.extend()'):'')+B('置き直す','q.restore()')
+ x.extend=()=>{extend=!extend;html('#controls',x.tools());draw()}
+ x.restore=()=>{center=[208,245];rot=0;visible=true;if(create)size=null;useTool(0)}
+ x.h=['中心を頂点に重ねよう。','右の辺に0°の線を合わせよう。',create?'右の0°から '+target/10+' 個分、10°ごとの目盛りを数えよう。':'内側と外側の目盛りのうち、右が0°の方を読もう。']
+ x.title=create?'分度器で '+target+'° の角をかこう。':'分度器で角を測ろう。'
+ x.direct=create
+ x.check=()=>!visible?'分度器を表示しよう。':!aligned()?'中心と0°を合わせよう。':create?size===null?'未回答。目盛りをタップしよう。':size===target||'0°から目盛りを数え直そう。':!vals[0]?'未回答':+vals[0]===target||'右が0°の目盛りを読もう。'
+ x.ex=x.h[1]+'　'+target+'°';x.success=target+'° で正解！';return x
+ }
+ if(u===3){
+ let total=[90,180,360,a+b,180,360,a][k];if(!k)a=R(2,7)*10;if(k===2)a=R(19,30)*10;if(k===4)a=R(2,8)*10
+ ans=k===3?a+b:k===6?a/2:total-a-(k===4?b:0)
+ let cuts=k===4?[0,a,a+b,180]:k===6?[0,ans,a]:[0,a,total]
+ for(let i=1;i<cuts.length;i++)s+=sector(O,cuts[i-1],cuts[i],k===3||i<cuts.length-1&&k!==6?cuts[i]-cuts[i-1]+'°':'？',100,i-1)
+ s+=join(cuts.map(v=>ray(O,v)));title=k===3?'色の角の合計は？':k===6?a+'° を二等分すると？':total+'° の残りは？';h=k===3?'2つの角を足そう。':k===6?'同じ大きさに分けよう。':total+'° からわかる角を引こう。';calc=k===3?a+'＋'+b:k===6?a+'÷2':total+'−'+a+(k===4?'−'+b:'')
+ }else if(u===4){
+ let [P,Q,T]=baseTriangle(R(35,65),R(35,65)),split=false
+ if(!k){x.view=()=>{let aa=angle(P,T),bb=180-angle(Q,T),c=180-aa-bb,angles=[Math.round(aa),Math.round(bb),180-Math.round(aa)-Math.round(bb)]
+ return board(poly([P,Q,T])+wedge(P,0,aa,55,colors[0])+wedge(Q,180-bb,180,55,colors[1])+wedge(T,180+aa,360-bb,55,colors[2])+dot(T,'T')+(split?wedge([260,348],0,aa,72,colors[0])+wedge([260,348],aa,aa+c,72,colors[2])+wedge([260,348],aa+c,180,72,colors[1]):''),360)+'<p>'+angles.join('° ＋ ')+'°</p>'}
+ x.bind=()=>pointer((id,[px,py])=>{T=[Math.max(P[0]+20,Math.min(Q[0]-20,px)),Math.max(24,Math.min(P[1]-45,py))];draw()});x.tools=()=>B('3つの角を並べる','q.split()');x.split=()=>{split=!split;draw()};title='3つの角を足すと？';ans=180;calc='一直線';h=rules[3]}
+ else{a=R(32,72);b=R(32,65);if(k===2)a=90;if(k===4)b=a;if(k===5)a=b=60
+ let c=180-a-b;if(k===3){c=R(20,49)*2;a=b=(180-c)/2}
+ ans=k===3?a:k===6?a+c:c
+ ;[P,Q,T]=baseTriangle(a,b,k===6?289:R(316,369),R(199,244),k===6?207:260)
+ let ps=[P,Q,T]
+ s=poly(ps)+txt(inside(ps,0,55),k===3?'？':a+'°')+txt(inside(ps,1,55),k===3||k===4||k===6?'？':b+'°')+txt(inside(ps,2,52),k===3||k===6?c+'°':'？')
+ if(k===6)s+=line(Q,[504,Q[1]])+txt(pt(Q,(180-b)/2,51),'？')
+ title=['','上の角は？','上の角は？','二等辺三角形の底角は？','二等辺三角形の頂角は？','正三角形の角は？','右の外角は？'][k];h=rules[k===5?6:k===3||k===4?5:k===6?11:3];calc=k===3?'(180−'+c+')÷2':k===6?a+'＋'+c:'180−'+a+'−'+b}
+ }else if(u===5){
+ let n=k>8?k-4:4,diag=k===8,ps,labels=[],v,w,y
+ if(n>4){let r=R(123,151);ps=seq(n).map(i=>pt(O,90+360*i/n,r))}
+ else if(k===0||k===1){
+ // Split the quadrilateral along a common diagonal.
+ let l=R(33,54),r=R(34,52),t=R(34,53),z=R(33,51)
+ let width=Math.min(315,144*(cot(l)+cot(r)),144*(cot(t)+cot(z)))
+ let top=width/(cot(l)+cot(r)),low=width/(cot(t)+cot(z)),left=260-width/2
+ ps=[[left,175],[left+top*cot(l),175-top],[left+width,175],[left+low*cot(t),175+low]]
+ v=l+t;w=180-l-r;y=r+z
+ if(k===1)labels=[v+'°',w+'°',y+'°','？']
+ }else if(k>=4&&k<=7){
+ a=R(49,132)
+ let side=R(180,224),width=k===6?side:R(203,252),dx=side*Math.cos(a*rad),dy=side*Math.sin(a*rad),left=260-(width+dx)/2,top=175-dy/2
+ let shift=k===7?dx*.35+37:dx
+ ps=[[left,top],[left+width,top],[left+width+shift,top+dy],[left+dx,top+dy]]
+ labels[0]=a+'°';labels[k===7?3:k===5?1:2]='？'
+ }else{
+ const h=R(168,244),w=k===3?R(300,385):h
+ ps=[[260-w/2,175-h/2],[260+w/2,175-h/2],[260+w/2,175+h/2],[260-w/2,175+h/2]]
+ }
+ ans=[360,360-v-w-y,90,90,a,180-a,a,180-a,45,540,720][k]
+ title=['四角形の内角の和は？','残りの角は？','正方形の角は？','長方形の角は？','平行四辺形の向かいの角は？','平行四辺形のとなりの角は？','ひし形の向かいの角は？','台形の左下の角は？','正方形の角を対角線で分けると？','五角形の内角の和は？','六角形の内角の和は？'][k]
+ x.view=()=>board(poly(ps)+(diag?join(ps.slice(2,-1).map(p=>line(ps[0],p,'#007aff'))):'')+join(labels.map((label,i)=>txt(inside(ps,i,49),label))))
+ x.tools=()=>B('対角線を引く','q.diag()',diag);x.diag=()=>{diag=!diag;html('#controls',x.tools());draw()}
+ h=k>=4&&k<=7?k===5||k===7?'平行線の同じ側の内角は合計180°。':rules[10]:k===1?rules[4]:k===8?'直角を二等分しよう。':k===2||k===3?'すべて直角だよ。':'三角形の数を数えよう。';calc=['180×2','360−'+v+'−'+w+'−'+y,'直角','直角',a,'180−'+a,a,'180−'+a,'90÷2','180×3','180×4'][k]
+ }else if(u===6){
+ a=R(4,8)*10;let beta=a;x.view=()=>board(line([41,180],[479,180])+line(pt(O,beta,160),pt(O,beta+180,160))+sector(O,0,beta,beta+'°',88)+sector(O,beta,180,k===1?'？':k===4?'ア':'',91,1)+sector(O,180,180+beta,k===4?'イ':!k?'？':'',88,2)+sector(O,180+beta,360,k===4?'ウ':'',88,3)+(k===3?line(pt(O,120,171),pt(O,300,171))+txt(pt(O,(beta+120)/2,100),120-beta+'°')+txt(pt(O,150,100),'？'):'')+(!k?dot(pt(O,beta,160),'line'):''))
+ x.bind=()=>pointer((id,p)=>{beta=Math.max(25,Math.min(145,Math.round(angle(O,p))));x.a=beta;x.h[2]=String(beta);x.ex='対頂角は '+beta+'°';draw()})
+ if(k===4){x.choices=['ア','イ','ウ'];title='数字の角の対頂角は？'}
+ ans=[a,180-a,a,60,1][k];h=k===1||k===3?rules[1]:rules[7];calc=k===3?'180−'+a+'−'+(120-a):k===1?'180−'+a:a
+ }else{
+ let slope=k===5?12:0,parallel=k!==6,ang=R(5,7)*10
+ x.view=()=>{let P=[304,102],Q=pt(P,ang+180,157),s2=parallel?slope:slope+22
+ let row=(o,t)=>line(pt(o,t,190),pt(o,t,-190))+(parallel?txt(pt(o,t,-144),'≫'):'')
+ return board(row(P,slope)+row(Q,s2)+line(pt(P,ang,98),pt(Q,ang+180,96))+(k===4?line([92,44],[350,324]):'')+sector(P,k===1||k===2?180+slope:slope,k===1||k===2?180+ang:ang,ang-slope+'°',59)+sector(Q,k===2?ang:k===3?180+s2:s2,k===2?180+s2:k===3?180+ang:ang,k===6?ang-s2+'°':'？',60,1)+dot(pt(P,slope,190),'slope'))}
+ x.bind=()=>pointer((id,p)=>{slope=Math.min(16,Math.max(-16,Math.round(angle([304,102],p)+180)%360-180));x.a=k===6?1:k===2?180-ang+slope:ang-slope;x.h[2]=k===6?'傾きに注目':k===2?'180−'+(ang-slope):String(x.a);x.ex=h+' '+(k===6?'等しくない':x.a+'°');draw()})
+ if(k===6){title='この2つの角は等しい？';x.choices=['等しい','等しくない']}
+ ans=k===6?1:k===2?180-ang+slope:ang-slope;h=k===6?'平行でないとき、同位角は等しくならないよ。':rules[k===1?9:k===2?12:k===3?7:8];calc=k===2?'180−'+(ang-slope):k===6?'傾きに注目':ans
+ }
+ x.title=title;x.a=ans;x.h=['図の色や辺の向きに注目。',h,String(calc)];x.ex=h+'　'+calc+' → '+(x.choices?x.choices[ans]:ans+'°');x.view??=()=>board(s);return x
+}
+function combined(){
+ let i=u===5?k-3:k,a=diff===0?R(5,12)*5:R(23,68),b=R(34,65),s='',title,h,calc,ans
+ const ink='#176fc9',mint='#caf4e6',gold='#ffdf9d',P=[132,280],Q=[388,280],T=[132,24],U=[388,24],square=()=>poly([P,Q,U,T]),tag=(o,l,r,t,off=63)=>wedge(o,l,r,38,t==='？'?gold:'#68d9bf')+txt(pt(o,(l+r)/2,off),t),deg=n=>n+'°'
+ const regular=n=>seq(n).map(j=>pt(O,90-360*j/n,142)),names={3:'三',4:'四',5:'五',6:'六',8:'八',9:'九',10:'十',12:'十二'}
+ if(i===0){
+ a=R(20,43);let X=[388,280-256*Math.tan(a*rad)]
+ s=square()+poly([P,Q,X],mint)+tag(P,0,a,deg(a),84)+tag(P,a,90,'？',76)
+ title='正方形の左下の残りの角は？';h='正方形の角は直角だよ。';calc='90 − '+a;ans=90-a
+ }else if(i===1){
+ let Z=[260,270],L=[36,270],D=[484,270],X=pt(Z,180-a,210),Y=pt(Z,b,208)
+ s=poly([L,Z,X])+poly([Z,D,Y],mint)+tag(Z,180-a,180,deg(a),75)+tag(Z,0,b,deg(b),75)+tag(Z,b,180-a,'？')
+ title='2つの三角形の間の角は？';h='下の辺は一直線。3つの角を合わせると180°だよ。';calc='180 − '+a+' − '+b;ans=180-a-b
+ }else if(i===2){
+ let c=R(95,135),Z=[202,226],X=[352,226],Y=pt(Z,60,150),D=pt(Z,c,155)
+ s=poly([Z,X,[D[0]+150,D[1]],D])+poly([Z,X,Y],mint)+tag(Z,60,c,'？',73)+tag(Z,0,60,'60°',67)
+ title='四角形の角が '+c+'°。正三角形の外に残る角は？';h='正三角形の角はどれも60°だよ。';calc=c+' − 60';ans=c-60
+ }else if(i===3){
+ a=R(19,40);let dy=320*Math.tan(a*rad),L=[100,300],D=[420,300],X=[420,300-dy],Y=[100,300-dy]
+ s=poly([L,D,X,Y])+line(L,X,ink)+tag(L,0,a,deg(a),84)+tag(X,180+a,270,'？',67)
+ title='長方形の対角線と右の辺の角は？';h='下の辺と右の辺は直角。三角形の内角の和を使おう。';calc='180 − 90 − '+a;ans=90-a
+ }else if(i===4){
+ let v=R(28,65)*2,L=pt(O,90+v/2,142),D=pt(O,90-v/2,142)
+ s=cmd('sector',O,0,360,142,'#e8f1ff')+join(seq(96).map(j=>line(pt(O,j*3.75,142),pt(O,(j+1)*3.75,142),ink,2)))+poly([L,O,D],mint)+tag(O,90-v/2,90+v/2,deg(v),55)+tag(L,270+v/2,360,'？',46)+txt([260,205],'中心')
+ title='円の半径でできた三角形の底角は？';h='2本の半径は同じ長さ。底角は等しいよ。';calc='(180 − '+v+') ÷ 2';ans=(180-v)/2
+ }else if(i===5||i===9){
+ let n=pick([5,6,8,9,10,12]),ps=regular(n).map(([x,y])=>[260+(x-260)*.85,82+(y-33)*.85]),v=360/n,D=ps[0],X=ps[1]
+ s=poly(ps)+line(D,pt(D,180-v/2,92),ink)+tag(D,180-v/2,180+v/2,'？',61)
+ title='正'+names[n]+'角形の外角は？';h='一周の外角は合わせて360°。正多角形ならすべて等しいよ。';calc='360 ÷ '+n;ans=v
+ }else if(i===6){
+ let [L,D,X]=baseTriangle(a,b,356,195,238)
+ s=poly([L,X,D])+line([20,X[1]],[500,X[1]])+line([20,D[1]],[500,D[1]])+txt([460,X[1]],'≫')+txt([460,D[1]],'≫')+tag(X,180,180+a,deg(a),78)+tag(D,180-b,180,deg(b),73)+tag(X,180+a,360-b,'？',64)
+ title='平行線の間の三角形。上の内角は？';h='錯角から左下の角がわかるよ。三角形の内角の和は180°。';calc='180 − '+a+' − '+b;ans=180-a-b
+ }else if(i===7){
+ let n=pick([3,5,6,8]),v=360/n,Z=[303,200],len=n===8?73:n===6?99:104,ps=[Z]
+ for(let j=1;j<n;j++)ps.push(pt(ps.at(-1),j*v, len))
+ // The common edge points to the left. Both interiors lie on opposite sides.
+ let B0=ps.at(-1)
+ s=poly(ps,mint)+poly([Z,B0,[B0[0],200+len],[303,200+len]])+tag(Z,270,360+v,'？',58)
+ title='正方形と正'+names[n]+'角形の外に残る角は？';h='1回転から正方形の90°と、正多角形の内角を引こう。';calc='360 − 90 − (180 − 360 ÷ '+n+')';ans=90+v
+ }else if(i===8||i===10){
+ let n=pick(i===8?[5,6,8,9,10,12]:[5,6,7,8,9,10,11,12]),ps=regular(n)
+ s=poly(ps)+(i===8?tag(ps[0],180+180/n,360-180/n,'？'):join(ps.slice(2,-1).map(p=>line(ps[0],p,ink,2))))
+ title=i===8?'正'+names[n]+'角形の1つの内角は？':n+'角形の内角の和は？';h='1つの頂点から対角線を引くと三角形が '+(n-2)+' 個できるよ。';calc='180 × '+(n-2)+(i===8?' ÷ '+n:'');ans=180*(n-2)/(i===8?n:1)
+ }else{
+ a=R(35,58);let c=R(62,91),[L,D,X]=baseTriangle(a,c,333,225,241),Y=[L[0]+13,X[1]-40]
+ s=poly([L,D,X,Y])+poly([L,D,X],mint)+tag(L,0,a,deg(a),82)+tag(D,180-c,180,deg(c),66)+tag(X,180+a,360-c,'？',60)
+ title='対角線で分けた緑の三角形。右上の角は？';h='四角形の中の緑の三角形だけを見よう。';calc='180 − '+a+' − '+c;ans=180-a-c
+ }
+ return {title,a:ans,h:['黄色の角と、わかっている角を探そう。',h,calc],ex:h+'　'+calc+' ＝ '+ans+'°',view:()=>board(s)+(i===10?'':'<small>黄色の角を求めよう</small>')}
+}
+
+const icons={
+ menu:'M4 5h16M4 12h16M4 19h16',
+ config:'M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z',
+ stats:'M4 20V10h3v10zm6 0V4h3v16zm6 0V8h3v12z',
+ expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
+ select:'M6 3l14 10-7 1-4 7z',
+ pen:'M4 16L16 4l4 4L8 20l-5 1zM13 7l4 4M4 16l4 4',
+ line:'M6 18L18 6M3 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0M17 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+ erase:'M3 14L14 3l7 7-10 11H9zM8 9l7 7M10 21h11',
+ undo:'M9 4L3 10l6 6M4 10h10a6 6 0 0 1 0 12',
+ ruler:'M2 17a10 10 0 0 1 20 0zM12 7v4M5 10l2 2M19 10l-2 2M10 17a2 2 0 0 1 4 0',
+ parallel:'M2 15L15 2M9 22L22 9',normal:'M3 20h18M10 20V3M10 14h6v6',extend:'M2 20L13 9m3-3 1-1m3-3 1-1',
+ paint:'M3 13l10-10 8 8-10 10zM7 2l8 8M5 15h12'
+}
+const icon=id=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[id]+'"/></svg>'
+let modeTool=0,hue=0,notes=[],dockLoc=null,viewBox,screenFrame=0
+const inks=['#0068df','#db3158','#008764','#763bd7']
+function tray(show){$('#tray').hidden=$('#shade').hidden=!show}
+function openPad(show){
+ const changed=$('#answer').hidden===show
+ $('#answer').hidden=!show
+ if(changed&&$('#board')&&viewBox)drawBoard()
+ $('#answerButton').textContent=done?'次の問題へ →':show?'閉じる':q.direct?'答え合わせ':'答えを入力'}
+function answerAction(){if(done)return next();if(!$('#answer').hidden)return openPad(false);if(q.direct){check();if(!done){html('#hintbox',$('#msg').textContent)}return}openPad(true)}
+async function expandScreen(){
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{html('#hintbox','ブラウザの全画面表示には対応していません。')}
+}
+function initStudio(){
+ if(typeof ResizeObserver==='function'){
+ const observer=new ResizeObserver(()=>{if($('#board'))drawBoard()})
+ observer.observe($('#answer'));observer.observe($('#ask'))
+ }
+
+ for(let id of ['config','stats','expand'])html('#'+id,icon(id))
+ $('#expand').hidden=!document.fullscreenEnabled
+ window.addEventListener('resize',()=>{cancelAnimationFrame(screenFrame);screenFrame=requestAnimationFrame(()=>{dockLoc=null;placeDock();drawBoard()})})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){tray(false);openPad(false)}})
+}
+function setupStudio(){
+ modeTool=0;hue=0;notes=[];tray(false)
+ html('#menu',icon('menu')+units[u])
+ openPad(true);dock()
+}
+function placeDock(){
+ let el=$('#dock')
+ if(!dockLoc){el.style.cssText='';return}
+ let [x,y]=dockLoc
+ el.style.cssText='transform:none;bottom:auto;left:'+Math.max(4,Math.min(x,innerWidth-el.offsetWidth-4))+'px;top:'+Math.max(4,Math.min(y,innerHeight-el.offsetHeight-4))+'px'
+}
+function dock(){
+ let items=[['select','操作'],['pen','ペン'],['line','補助線'],['parallel','平行'],['normal','垂直'],['extend','延長'],['paint','色ぬり'],['erase','消す']]
+ 
+ let toolBtn=(i)=>'<button aria-pressed="'+(modeTool===i)+'" class="'+(modeTool===i?'on':'')+'" onclick="useTool('+i+')">'+icon(items[i][0])+items[i][1]+'</button>'
+ let ruler=q.ruler?'<button class="'+(q.visible()?'on':'')+'" aria-pressed="'+q.visible()+'" onclick="q.ruler();useTool(0)">'+icon('ruler')+'分度器</button>':''
+ html('#dock','<div class=handle aria-label="道具を移動"></div>'+toolBtn(0)+ruler+toolBtn(1)+toolBtn(2)+(q.tool?'<button onclick="moreTools()">'+icon('parallel')+'線の種類</button>':'')+toolBtn(7)+'<button onclick="cycleInk()"><i class=swatch style="background:'+inks[hue]+'"></i>色</button><button onclick="undoInk()">'+icon('undo')+'戻す</button>')
+ if(modeTool>=3&&modeTool<=6){let btn=$('#dock button:nth-child(5)');btn.classList.add('on');btn.innerHTML=icon(items[modeTool][0])+items[modeTool][1]}
+ placeDock()
+ $('.handle').onpointerdown=e=>{let el=e.currentTarget,r=$('#dock').getBoundingClientRect();el.setPointerCapture(e.pointerId);el.onpointermove=f=>{dockLoc=[r.left+f.clientX-e.clientX,r.top+f.clientY-e.clientY];placeDock()};el.onlostpointercapture=()=>el.onpointermove=null}
+}
+function moreTools(){modal('<h2>補助線と印</h2>'+['平行線','垂直な線','辺を延長','角に色をぬる'].map((t,i)=>B(t,'closeD();useTool('+(i+3)+')',modeTool===i+3)).join(''))}
+function useTool(i){modeTool=i;if(q.tool)q.tool(i);else draw();dock()}
+function cycleInk(){hue=(hue+1)%inks.length;if(q.color)q.color();dock()}
+function undoInk(){if(q.undo)q.undo();else{notes.pop();drawBoard()}}
+function layout(el){
+ let w=innerWidth,h=innerHeight,compact=w<=620&&h>530,short=h<=530&&w>h
+ let top=Math.max($('#ask').getBoundingClientRect().bottom,$('#bar').getBoundingClientRect().bottom)+8
+ if(w<=930&&!short&&$('#controls').children.length)top=Math.max(top,$('#controls').getBoundingClientRect().bottom+4)
+ let bottom=short?54:compact?172:108,left=compact?5:short?62:87,right=compact?5:$('#controls').children.length&&w>930?119:short?96:24
+ if(!$('#answer').hidden){
+ if(!compact&&w>930&&$('#controls').children.length)top=Math.max(top,$('#controls').getBoundingClientRect().bottom+4)
+ let box=$('#answer').getBoundingClientRect()
+ if(box.width>0){
+ if(compact){bottom=Math.max(bottom,h-box.top+36);document.body.style.setProperty('--status-edge',(h-box.top+2)+'px')}
+ else right=Math.max(right,w-box.left+9)
+ }
+ }
+ let height=el.dataset.h*1,scale=Math.max(.1,Math.min((w-left-right)/520,(h-top-bottom)/height))
+ let ratio=Math.min(3,window.devicePixelRatio||1)
+ el.width=Math.round(w*ratio);el.height=Math.round(h*ratio)
+ viewBox={x:left+(w-left-right-520*scale)/2,y:top+(h-top-bottom-height*scale)/2,ratio,scale}
+}
+function annotation(e,s){
+ if(done||!modeTool||q.tool)return false
+ if(modeTool===7){
+ const hit=$('#board').targets.find(t=>t.id.startsWith('note:')&&t.test(s))
+ if(hit)notes.splice(+hit.id.split(':')[1],1)
+ drawBoard();return true
+ }
+ let ends=scene.flatMap(([op,p,b])=>op==='line'?[p,b]:op==='poly'?p:op==='sector'?[p]:[])
+ const snap=p=>ends.find(a=>dist(a,p)<12)||p
+ let stroke=[snap(s),s],straight=modeTool===2
+ notes.push(['mark',stroke,inks[hue],straight?2:3,notes.length,true])
+ const el=$('#board')
+ el.setPointerCapture(e.pointerId)
+ el.onpointermove=f=>{if(f.pointerId!==e.pointerId)return;let t=locationOnBoard(f);if(straight)stroke[1]=snap(t);else stroke.push(t);drawBoard()}
+ el.onlostpointercapture=()=>{el.onpointermove=null}
+ return true
+}
+function locationOnBoard(e){return [(e.clientX-viewBox.x)/viewBox.scale,(e.clientY-viewBox.y)/viewBox.scale]}
+const $=s=>document.querySelector(s),html=(s,t)=>$(s).innerHTML=t,B=(t,c,on=false)=>`<button class="${on?'on':''}" onclick="${c}">${t}</button>`,seq=n=>Array.from({length:n},(_,i)=>i),R=(a,b)=>a+Math.floor(random()*(b-a+1)),pick=a=>a[R(0,a.length-1)],join=a=>a.join(''),opts=(a,v)=>join(a.map((t,i)=>`<option value="${i}" ${i==v?'selected':''}>${t}</option>`)),modes=['まなぶ','いっしょに','れんしゅう','ちょうせん','にがて特訓'],key='math27-'+A
+let u=0,pool=[0],k=0,m=2,limit=A?0:10,grade=6,ahead=true,diff=1,index=0,score=0,q,vals,focusN,form,done,hints,errors,started,inkTimer,logs=[],seed,state,session=0,revisit
+try{logs=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
+function random(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296}
+const rad=Math.PI/180,pt=([x,y],a,r)=>[x+r*Math.cos(a*rad),y-r*Math.sin(a*rad)]
+let bag=[]
+function eligible(i){return seq(patterns[i].length).filter(j=>ahead||level(i,j)<=grade)}
+function setPattern(i){pool=i<0?eligible(u):[i];start()}
+function sample(){
+ if(!A)return pick(pool)
+ if(!bag.length){
+ bag=pool.slice()
+ for(let i=bag.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+ if(index>1&&bag.length>1&&bag.at(-1)===k)bag.unshift(bag.pop())
+ }
+ return bag.pop()
+}
+function start(){bag=[];index=score=0;next()}
+function unit(i){let p=patterns[i].findIndex((_,j)=>ahead||level(i,j)<=grade);if(p<0)return modal('<p>この単元は先取りです。出題設定で先取りをオンにできます。</p>');u=i;pool=A?eligible(i):[p];start()}
+function next(same=false){
+ clearTimeout(inkTimer);session++
+ if(limit&&index>=limit)return modal(`<h2>${index}問 おつかれさま！</h2>初回正解 ${score}問<p>${B('もう一度','closeD();start()')} ${B('学習記録','report()')}</p>`)
+ index++;revisit=null
+ if(!same){k=sample();if(m===4){let a=logs.filter(l=>l.u===u&&pool.includes(l.k)&&l.errors.length&&(ahead||level(u,l.k)<=grade));let due=a.filter(l=>l.stage<3&&Date.now()>=l.time+[1,3,7][l.stage]*86400000);revisit=pick(due.length?due:a.filter(l=>l.stage<3));if(revisit)k=revisit.k}}
+ seed=revisit?.seed??Math.floor(Math.random()*4294967296);state=seed
+ if(revisit&&revisit.diff!=null){let saved=diff;diff=revisit.diff;q=make();diff=saved}else q=make();started=Date.now();done=false;errors=[];hints=0;reset();if(A)setupStudio();render()
+}
+function reset(){vals=['','',''];focusN=0;form=q.form||0}
+function ruby(t){return String(t).replace(/対頂角|錯角|同位角|二等辺三角形|平行四辺形|頂角|底角|外角|約分|通分|仮分数|帯分数|真分数|分母|分子|等分/g,v=>'<ruby>'+v+'<rt>'+({'対頂角':'たいちょうかく','錯角':'さっかく','同位角':'どういかく','二等辺三角形':'にとうへんさんかくけい','平行四辺形':'へいこうしへんけい','頂角':'ちょうかく','底角':'ていかく','外角':'がいかく','約分':'やくぶん','通分':'つうぶん','仮分数':'かぶんすう','帯分数':'たいぶんすう','真分数':'しんぶんすう','分母':'ぶんぼ','分子':'ぶんし','等分':'とうぶん'})[v]+'</rt></ruby>')}
+function render(){
+ html('#brand',A?'角度ラボ':'分数ラボ');html('nav',join(units.map((t,i)=>B('<b>0'+(i+1)+'</b>'+t,'unit('+i+')',i===u))));$('nav .on').classList.add('active')
+ html('h1',units[u]);html('#score','初回正解　<b>'+score+'</b>');html('#progress',index+' / '+(limit||'∞')+' 問');html('#tag',patterns[u][k]);html('#modes',join(modes.map((t,i)=>B(t,'m='+i+';if(m===4)pool=seq(patterns[u].length).filter(j=>ahead||level(u,j)<=grade);start()',i===m))));html('#pattern',opts(patterns[u],pool.length>1?-1:k)+(A?'<option value="-1" '+(pool.length>1?'selected':'')+'>ランダム（'+(pool.length>1&&pool.length<eligible(u).length?'選んだ'+pool.length+'種類':'単元すべて')+'）</option>':''));if(!ahead)Array.from($('#pattern').options||[]).forEach((o,j)=>o.disabled=j<patterns[u].length&&level(u,j)>grade);html('h2',ruby(q.title));html('#controls',q.tools?.()||'');draw();panel()
+ html('#foot',(m===3?'':B('ヒント','hint()')+B('解説を見る','show()'))+B('とばす →','skipQ()'))
+ html('#hintbox',m===0?ruby(q.h[1]):m===1?q.h[0]:m===4?(revisit?'前にまちがえた問題です。':'記録を集めています。'):'')
+}
+function draw(){
+ let content=q.view?.()||''
+ $('#view').style.display=content?'grid':'none'
+ html('#view',content);if(A)drawBoard();if(q.bind)q.bind();else if(A)pointer(()=>{})
+}
+function panel(){
+ clearTimeout(inkTimer)
+ html('#panel',done?`<h2 class=good>✓ できた！</h2>${q.end?.()||''}<button class=primary onclick="next()">${limit===index?'結果を見る':'次の問題へ →'}</button><p>${B('似た問題','similar()')}</p>`:
+ (q.extra?.()||'')+(q.choices?join(q.choices.map((t,i)=>B(t,'choose('+i+')',vals[0]===String(i)))):q.direct?'':`<small>${q.label||'答え'}</small>${q.f?' <select onchange="form=+this.value;focusN=0;vals=[&quot;&quot;,&quot;&quot;,&quot;&quot;];entry()">'+opts(['整数','真分数・仮分数','帯分数'],form)+'</select>':''}<div id=entry></div><div class=keys>${join([1,2,3,4,5,6,7,8,9,'C',0,'⌫'].map(x=>B(x,"enter('"+x+"')")))}</div>`)+
+ '<div id=msg role=status></div><button class=primary onclick="check()">答え合わせ</button>')
+ if($('#entry')){entry()}
+}
+function similar(){if(limit&&index>=limit)index=score=0;next(true)}
+function entry(){let box=i=>B(vals[i]||'<small>'+(form===0?'数字':form===2&&!i?'整数':i===form?'分母':'分子')+'</small>','focusN='+i+';entry()',focusN===i);html('#entry',(form!==1?box(0):'')+(form?'<span class=frac>'+box(form-1)+box(form)+'</span>':'')+(A?'°':''))}
+function enter(x){if(!$('#entry'))return;let t=vals[focusN];vals[focusN]=x==='C'?'':x==='⌫'?t.slice(0,-1):(t+x).slice(0,5);entry()}
+function choose(i){vals[0]=String(i);panel()}
+document.onkeydown=e=>{if($('dialog').open||e.target.matches('input,select')||done)return;if(/^\d$/.test(e.key)){if(A&&$('#entry'))openPad(true);enter(e.key)};if(e.key==='Backspace')enter('⌫');if(e.key==='Enter'&&!e.target.matches('button'))check()}
+function hint(){html('#hintbox',q.h[Math.min(2,hints++ + (m===1?1:0))]);q.hint?.()}
+function show(){hints++;html('#hintbox',ruby(q.ex||q.h[2]));q.show?.()}
+function record(ok){
+ if(revisit&&ok&&Date.now()>=revisit.time+[1,3,7][revisit.stage]*86400000)revisit.stage++
+ logs.push({u,k,seed,example:q.example,diff:revisit?.diff??diff,time:Date.now(),sec:Math.round((Date.now()-started)/1000),errors,ok,hints,stage:0})
+ try{localStorage.setItem(key,JSON.stringify(logs))}catch{alert('このブラウザでは記録を保存できません。')}
+}
+function skipQ(){if(!done)record(false);next()}
+function check(){
+ if(done)return
+ let res=q.check?q.check():vals[0]===''?'未回答':+vals[0]===q.a?true:'もう一度考えよう'
+ if(res==='step')return
+ if(res!==true){if(!res.startsWith('未回答'))errors.push(res);html('#msg','<span class=feedback>'+res+'</span>');return}
+ done=true;if(A)openPad(true);if(!errors.length)score++;record(true);draw();panel();html('#foot','');html('#hintbox',q.success||ruby(q.ex||''))
+}
+function modal(t){html('dialog','<div class=between><b>'+$('#brand').textContent+'</b>'+B('閉じる','closeD()')+'</div>'+t);$('dialog').showModal()}
+function closeD(){$('dialog').close()}
+function settings(){modal(`<h2>出題設定</h2>学年 <select id=g>${opts([3,4,5,6].map(n=>'小'+n),grade-3)}</select> 難しさ <select id=dif>${opts(['やさしい','ふつう','むずかしい'],diff)}</select><label><input type=checkbox id=adv ${ahead?'checked':''}>先取り</label><p>問題数 <select id=lim>${opts(['5問','10問','20問','無制限'],[5,10,20,0].indexOf(limit))}</select>　時間制限なし</p><h3>${units[u]}</h3>${join(patterns[u].map((t,i)=>'<label><input name=type type=checkbox value='+i+' '+(pool.includes(i)?'checked':'')+'>'+t+'</label>'))}<div id=warn></div><button class=primary onclick="apply()">はじめる</button>`)}
+function apply(){let g=3+ +$('#g').value,a=$('#adv').checked,b=Array.from(document.querySelectorAll('[name=type]:checked'),x=>+x.value).filter(i=>a||level(u,i)<=g);if(!b.length)return html('#warn','学年に合う問題を選ぶか、先取りをオンにしよう。');grade=g;ahead=a;pool=b;diff=+$('#dif').value;limit=[5,10,20,0][$('#lim').value];closeD();start()}
+function report(){
+ let row=(t,a)=>{let n=a.length;if(!n)return '';let pct=f=>Math.round(a.filter(f).length*100/n)+'%';return '<tr>'+[t,n,pct(l=>l.ok&&!l.errors.length),pct(l=>l.ok),a.filter(l=>l.ok&&!l.hints&&!l.errors.length).length,a.reduce((s,l)=>s+l.hints,0),Math.round(a.reduce((s,l)=>s+l.sec,0)/n)+'秒'].map(x=>'<td>'+x+'</td>').join('')+'</tr>'}
+ modal('<h2>学習記録</h2><small>初回と最終の正答率・自力での正解数・ヒント回数・平均時間</small><div style="overflow:auto"><table><tr><th>単元 / 問題</th><th>問</th><th>初回</th><th>最終</th><th>自力</th><th>助言</th><th>時間</th></tr>'+join(units.map((t,i)=>{let a=logs.filter(l=>l.u===i);return row('<b>'+t+'</b>',a)+join(patterns[i].map((p,j)=>row(p,a.filter(l=>l.k===j))))}))+'</table></div><h3>もう一度とこう</h3>'+ (join(logs.filter(l=>l.errors.length&&l.stage<3).slice(-8).reverse().map(l=>'<p>'+B(patterns[l.u][l.k],'closeD();m=4;u='+l.u+';pool=['+l.k+'];start()')+' '+l.errors[0]+'<br>復習日 '+new Date(l.time+[1,3,7][l.stage]*86400000).toLocaleDateString()+'</p>'))||'まだありません。')+'<h3>最近の記録</h3>'+join(logs.slice(-10).reverse().map(l=>'<p>'+patterns[l.u][l.k]+' ・ '+(l.ok?l.errors.length?'やり直し正解':'正解':l.errors.length?'不正解':'未回答')+' ・ '+l.sec+'秒 ・ ヒント '+l.hints+'</p>')))
+}
+
+if(A){initStudio();pool=eligible(0)}if(location.protocol!=='file:')$('aside a').href='https://meta-masa.github.io/'
+start()</script></html>
